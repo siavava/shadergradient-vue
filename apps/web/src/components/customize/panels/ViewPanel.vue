@@ -18,7 +18,10 @@ const g = useGradientStore()
         @update:model-value="(v) => g.setParam('cDistance', v)"
       />
     </ControlRow>
-    <ControlRow label="Camera Angle" info>
+    <ControlRow
+      label="Camera Angle"
+      tip="Rotate the camera around the gradient"
+    >
       <div class="axes">
         <label>azimuth</label>
         <CustomizeNumberInput

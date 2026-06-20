@@ -37,7 +37,7 @@ const shaderOptions = [
         @update:model-value="(v) => g.setParam('shader', v)"
       />
     </ControlRow>
-    <ControlRow label="Noise Strength" info>
+    <ControlRow label="Noise Strength" tip="Control the height of the bumps">
       <CustomizeSlider
         :model-value="g.state.uStrength"
         :min="0"
@@ -46,7 +46,7 @@ const shaderOptions = [
         @update:model-value="(v) => g.setParam('uStrength', v)"
       />
     </ControlRow>
-    <ControlRow label="Noise Density" info>
+    <ControlRow label="Noise Density" tip="Control the frequency of the bumps">
       <CustomizeSlider
         :model-value="g.state.uDensity"
         :min="0"

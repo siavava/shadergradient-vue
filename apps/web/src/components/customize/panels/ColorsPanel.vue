@@ -39,14 +39,20 @@ function setEnvironment(v: string): void {
         @update:model-value="(v) => g.setParam('color3', v)"
       />
     </ControlRow>
-    <ControlRow label="Grain" info>
+    <ControlRow
+      label="Grain"
+      tip="Add a film-grain noise texture over the gradient"
+    >
       <CustomizeRadio
         :model-value="g.state.grain"
         :options="onOff"
         @update:model-value="(v) => g.setParam('grain', v as 'on' | 'off')"
       />
     </ControlRow>
-    <ControlRow label="Environment" info>
+    <ControlRow
+      label="Environment"
+      tip="Light the surface with a reflective environment"
+    >
       <CustomizeRadio
         :model-value="environment"
         :options="onOff"

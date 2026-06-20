@@ -39,14 +39,20 @@ const loop = computed(() => g.state.loop ?? 'off')
         @update:model-value="(v) => g.setParam('uSpeed', v)"
       />
     </ControlRow>
-    <ControlRow label="Range" info>
+    <ControlRow
+      label="Range"
+      tip="Play only a section of the animation timeline"
+    >
       <CustomizeRadio
         :model-value="range"
         :options="onOff"
         @update:model-value="setRange"
       />
     </ControlRow>
-    <ControlRow label="Range Start/End" info>
+    <ControlRow
+      label="Range Start/End"
+      tip="The start and end time of the animation range"
+    >
       <CustomizeRangeSlider
         :start="g.state.rangeStart"
         :end="g.state.rangeEnd"
@@ -57,7 +63,10 @@ const loop = computed(() => g.state.loop ?? 'off')
         @update:end="(v) => g.setParam('rangeEnd', v)"
       />
     </ControlRow>
-    <ControlRow label="Loop" info>
+    <ControlRow
+      label="Loop"
+      tip="Seamlessly loop the animation back to its start"
+    >
       <CustomizeRadio
         :model-value="loop"
         :options="onOff"
