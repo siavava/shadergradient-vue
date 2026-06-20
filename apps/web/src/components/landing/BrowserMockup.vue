@@ -16,12 +16,7 @@ const props = presets.mandarin!.props
       <span class="dot" />
     </div>
     <div class="screen">
-      <ShaderGradientCanvas
-        env-base-path="/hdr/"
-        :pixel-density="1"
-        :fov="45"
-        :lazy-load="true"
-      >
+      <ShaderGradientCanvas :pixel-density="1" :fov="45" :lazy-load="true">
         <ShaderGradient v-bind="props" />
       </ShaderGradientCanvas>
       <nav class="nav">
@@ -66,6 +61,7 @@ const props = presets.mandarin!.props
 
   :deep(canvas) {
     display: block;
+    pointer-events: none;
   }
 }
 

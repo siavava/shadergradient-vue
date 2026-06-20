@@ -18,12 +18,7 @@ const props = presets.mint!.props
       </p>
     </header>
     <div class="preview">
-      <ShaderGradientCanvas
-        env-base-path="/hdr/"
-        :pixel-density="1"
-        :fov="45"
-        :lazy-load="true"
-      >
+      <ShaderGradientCanvas :pixel-density="1" :fov="45" :lazy-load="true">
         <ShaderGradient v-bind="props" />
       </ShaderGradientCanvas>
     </div>
@@ -91,6 +86,10 @@ header {
   aspect-ratio: 16 / 7;
   border-radius: 6px;
   overflow: hidden;
+
+  :deep(canvas) {
+    pointer-events: none;
+  }
 }
 
 .rows {

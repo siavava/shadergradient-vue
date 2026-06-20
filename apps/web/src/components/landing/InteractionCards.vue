@@ -29,12 +29,7 @@ function randomize(): void {
 <template>
   <div class="cards">
     <div class="card big">
-      <ShaderGradientCanvas
-        env-base-path="/hdr/"
-        :pixel-density="1"
-        :fov="45"
-        :lazy-load="true"
-      >
+      <ShaderGradientCanvas :pixel-density="1" :fov="45" :lazy-load="true">
         <ShaderGradient v-bind="state" />
       </ShaderGradientCanvas>
       <span class="hex"
@@ -76,6 +71,7 @@ function randomize(): void {
 
   :deep(canvas) {
     display: block;
+    pointer-events: none;
   }
 }
 

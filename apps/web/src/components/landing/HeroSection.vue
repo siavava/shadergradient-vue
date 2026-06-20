@@ -17,7 +17,6 @@ onMounted(() => {
     <div class="bg">
       <ShaderGradientCanvas
         :key="`${g.state.pixelDensity}-${g.state.fov}`"
-        env-base-path="/hdr/"
         :pixel-density="g.state.pixelDensity"
         :fov="g.state.fov"
         :lazy-load="false"
@@ -105,6 +104,7 @@ onMounted(() => {
 .bg {
   position: absolute;
   inset: 0;
+  pointer-events: none;
 }
 
 .content {

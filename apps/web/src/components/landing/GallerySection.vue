@@ -31,12 +31,7 @@ function open(index: number): void {
         class="tile"
         @click="open(i)"
       >
-        <ShaderGradientCanvas
-          env-base-path="/hdr/"
-          :pixel-density="1"
-          :fov="45"
-          :lazy-load="true"
-        >
+        <ShaderGradientCanvas :pixel-density="1" :fov="45" :lazy-load="true">
           <ShaderGradient v-bind="preset.props" />
         </ShaderGradientCanvas>
         <span class="caption">
@@ -72,6 +67,7 @@ function open(index: number): void {
 
   :deep(canvas) {
     transition: transform 0.4s ease;
+    pointer-events: none;
   }
 
   &:hover :deep(canvas) {
