@@ -1,13 +1,6 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { describe, it, expect, beforeEach } from 'vitest'
 import { setActivePinia, createPinia } from 'pinia'
-
-vi.mock('@shadergradient/vue', async () => {
-  const { presets } =
-    await import('../../../../packages/shadergradient/src/presets')
-  return { presets }
-})
-
-const { useGradientStore } = await import('./gradient')
+import { useGradientStore } from './gradient'
 
 describe('useGradientStore', () => {
   beforeEach(() => {
