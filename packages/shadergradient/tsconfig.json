@@ -1,0 +1,7 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["three", "node"]
+  },
+  "include": ["src", "env.d.ts"]
+}
