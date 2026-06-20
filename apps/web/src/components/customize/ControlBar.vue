@@ -213,7 +213,7 @@ function reset(): void {
   }
 
   .toolbar {
-    padding: 8px 14px 12px !important;
+    padding: 10px 14px !important;
   }
 }
 
@@ -221,7 +221,7 @@ function reset(): void {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 20px 14px;
+  padding: 13px 20px;
 }
 
 .tabs {
