@@ -15,10 +15,28 @@ defineProps<{
 <template>
   <section class="section">
     <div class="inner">
-      <div class="copy">
+      <div v-reveal class="copy">
         <span class="badge" :class="badge">
-          <svg v-if="badge === 'framer'" viewBox="0 0 24 24" width="22" height="22"><path d="M6 4h12v6h-6l6 6v4l-6-6v6L6 16v-6l6 6V10L6 4Z" fill="#fff" /></svg>
-          <svg v-else viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="3" fill="#A259FF" /><path d="M9 6h3v6H9a3 3 0 1 1 0-6ZM9 12a3 3 0 1 0 3 3v-3H9ZM9 18a3 3 0 1 1 0-6" fill="none" stroke="#0ACF83" stroke-width="1.4" /></svg>
+          <svg
+            v-if="badge === 'framer'"
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+          >
+            <path
+              d="M6 4h12v6h-6l6 6v4l-6-6v6L6 16v-6l6 6V10L6 4Z"
+              fill="#fff"
+            />
+          </svg>
+          <svg v-else viewBox="0 0 24 24" width="22" height="22">
+            <circle cx="12" cy="12" r="3" fill="#A259FF" />
+            <path
+              d="M9 6h3v6H9a3 3 0 1 1 0-6ZM9 12a3 3 0 1 0 3 3v-3H9ZM9 18a3 3 0 1 1 0-6"
+              fill="none"
+              stroke="#0ACF83"
+              stroke-width="1.4"
+            />
+          </svg>
         </span>
         <h2 :class="{ accent }">
           <span>{{ titleTop }}</span>
@@ -32,7 +50,7 @@ defineProps<{
           <a class="secondary" :href="secondaryHref">{{ secondaryLabel }}</a>
         </div>
       </div>
-      <div class="visual">
+      <div v-reveal="0.12" class="visual">
         <slot />
       </div>
     </div>

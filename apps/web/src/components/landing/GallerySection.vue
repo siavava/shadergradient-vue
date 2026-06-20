@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import qs from 'query-string'
-import { ShaderGradientCanvas, ShaderGradient, presets } from '@shadergradient/vue'
+import {
+  ShaderGradientCanvas,
+  ShaderGradient,
+  presets,
+} from '@shadergradient/vue'
 
 const router = useRouter()
 const entries = Object.values(presets)
@@ -22,11 +26,17 @@ function open(index: number): void {
       <button
         v-for="(preset, i) in entries"
         :key="preset.title"
+        v-reveal="(i % 3) * 0.08"
         type="button"
         class="tile"
         @click="open(i)"
       >
-        <ShaderGradientCanvas :pixel-density="1" :fov="45" :lazy-load="true">
+        <ShaderGradientCanvas
+          env-base-path="/hdr/"
+          :pixel-density="1"
+          :fov="45"
+          :lazy-load="true"
+        >
           <ShaderGradient v-bind="preset.props" />
         </ShaderGradientCanvas>
         <span class="caption">

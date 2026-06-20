@@ -37,6 +37,21 @@ defineProps<{ label: string; info?: boolean }>()
   }
 }
 
+@media (max-width: 560px) {
+  .row {
+    min-height: 36px;
+  }
+
+  .label {
+    width: 96px;
+    font-size: 0.78rem;
+  }
+
+  .control {
+    gap: 8px;
+  }
+}
+
 .control {
   flex: 1;
   display: flex;
