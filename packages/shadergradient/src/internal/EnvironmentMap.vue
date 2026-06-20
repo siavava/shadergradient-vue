@@ -23,12 +23,21 @@ watch(
   () => props.envPreset,
   (preset) => {
     if (!preset) return
-    loader.load(`${preset}.hdr`, (texture) => {
-      texture.mapping = EquirectangularReflectionMapping
-      current.value = texture
-      scene.value.environment = texture
-      if (props.background) scene.value.background = texture
-    })
+    loader.load(
+      `${preset}.hdr`,
+      (texture) => {
+        texture.mapping = EquirectangularReflectionMapping
+        current.value = texture
+        scene.value.environment = texture
+        if (props.background) scene.value.background = texture
+      },
+      undefined,
+      () => {
+        console.warn(
+          `[shadergradient] could not load env map "${preset}.hdr" from ${path}`
+        )
+      }
+    )
   },
   { immediate: true }
 )

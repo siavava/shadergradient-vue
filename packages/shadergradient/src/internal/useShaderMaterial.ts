@@ -30,12 +30,17 @@ export function useShaderMaterial(props: MeshT): {
   const material = shallowRef<THREE.MeshPhysicalMaterial>(buildMaterial(props))
 
   watch(
-    () => [props.shader, props.type, props.color1, props.color2, props.color3],
+    () => [props.shader, props.type],
     () => {
       const old = material.value
       material.value = buildMaterial(props)
       old.dispose()
     }
+  )
+
+  watch(
+    () => [props.color1, props.color2, props.color3],
+    () => applyColors(material.value, props)
   )
 
   watch(
@@ -87,7 +92,11 @@ export function useShaderMaterial(props: MeshT): {
     let elapsed = clock.getElapsedTime()
     const { loop, loopDuration, range, rangeStart, rangeEnd } = props
 
-    if (loop === 'on' && Number.isFinite(loopDuration) && (loopDuration || 0) > 0) {
+    if (
+      loop === 'on' &&
+      Number.isFinite(loopDuration) &&
+      (loopDuration || 0) > 0
+    ) {
       elapsed = elapsed % (loopDuration as number)
       if (data.uLoop) data.uLoop.value = 1
       if (data.uLoopDuration) data.uLoopDuration.value = loopDuration
@@ -192,11 +201,13 @@ function buildMaterial(props: MeshT): THREE.MeshPhysicalMaterial {
     return acc
   }, {})
 
+  const allUniforms = { ...uniformValues, ...rgbColors }
+
   const reflection =
     typeof props.reflection === 'number' ? props.reflection : 0.1
 
   const materialConfig: THREE.MeshPhysicalMaterialParameters = {
-    userData: uniformValues,
+    userData: allUniforms,
     metalness: shader === 'glass' ? 0.0 : 0.2,
     roughness: shader === 'glass' ? 0.1 : 1 - reflection,
     side: THREE.DoubleSide,
@@ -215,9 +226,41 @@ function buildMaterial(props: MeshT): THREE.MeshPhysicalMaterial {
 
   const material = new THREE.MeshPhysicalMaterial(materialConfig)
   material.onBeforeCompile = (s: THREE.WebGLProgramParametersWithUniforms) => {
-    s.uniforms = { ...s.uniforms, ...uniformValues, ...rgbColors }
+    s.uniforms = { ...s.uniforms, ...allUniforms }
     s.vertexShader = vertex
     s.fragmentShader = fragment
   }
   return material
+}
+
+/**
+ * ## applyColors
+ *
+ * Mutates the live colour uniforms (`uC1r…uC3b`, the `colors`
+ * array, and the glass `uColor*`) in place so changing a colour
+ * never triggers a shader recompile.
+ */
+function applyColors(material: THREE.MeshPhysicalMaterial, props: MeshT): void {
+  const color1 = props.color1 || '#ff5005'
+  const color2 = props.color2 || '#dbba95'
+  const color3 = props.color3 || '#d0bce1'
+  const data = material.userData
+
+  const c1 = colorToRgb(color1)
+  const c2 = colorToRgb(color2)
+  const c3 = colorToRgb(color3)
+  setUniform(data, 'uC1r', formatColor(c1?.r))
+  setUniform(data, 'uC1g', formatColor(c1?.g))
+  setUniform(data, 'uC1b', formatColor(c1?.b))
+  setUniform(data, 'uC2r', formatColor(c2?.r))
+  setUniform(data, 'uC2g', formatColor(c2?.g))
+  setUniform(data, 'uC2b', formatColor(c2?.b))
+  setUniform(data, 'uC3r', formatColor(c3?.r))
+  setUniform(data, 'uC3g', formatColor(c3?.g))
+  setUniform(data, 'uC3b', formatColor(c3?.b))
+
+  setUniform(data, 'colors', [color1, color2, color3])
+  setUniform(data, 'uColor1', c1)
+  setUniform(data, 'uColor2', c2)
+  setUniform(data, 'uColor3', c3)
 }

@@ -45,11 +45,19 @@ provide(shaderGradientCanvasKey, {
 })
 
 const container = ref<HTMLDivElement | null>(null)
+const mounted = ref(false)
+const webglSupported = ref(true)
 const isInView = ref(!props.lazyLoad)
 const visible = computed(() => !props.lazyLoad || isInView.value)
+const showCanvas = computed(
+  () => mounted.value && webglSupported.value && visible.value
+)
 
 let observer: IntersectionObserver | null = null
 onMounted(() => {
+  mounted.value = true
+  webglSupported.value = detectWebGL()
+  if (!webglSupported.value) return
   applyShaderChunkFix()
   if (!props.lazyLoad || !container.value) return
   observer = new IntersectionObserver(
@@ -61,6 +69,19 @@ onMounted(() => {
   observer.observe(container.value)
 })
 onUnmounted(() => observer?.disconnect())
+
+function detectWebGL(): boolean {
+  if (typeof document === 'undefined') return false
+  try {
+    const canvas = document.createElement('canvas')
+    return !!(
+      window.WebGLRenderingContext &&
+      (canvas.getContext('webgl2') || canvas.getContext('webgl'))
+    )
+  } catch {
+    return false
+  }
+}
 
 const containerStyle = computed<CSSProperties>(() => ({
   width: '100%',
@@ -89,7 +110,7 @@ function applyShaderChunkFix(): void {
 <template>
   <div ref="container" :style="containerStyle">
     <TresCanvas
-      v-if="visible"
+      v-if="showCanvas"
       :key="`${pixelDensity}-${fov}`"
       :dpr="pixelDensity"
       :tone-mapping="NoToneMapping"
@@ -100,5 +121,6 @@ function applyShaderChunkFix(): void {
       <TresPerspectiveCamera :fov="fov" :position="[0, 0, 5]" />
       <slot />
     </TresCanvas>
+    <slot v-else-if="mounted && !webglSupported" name="fallback" />
   </div>
 </template>
