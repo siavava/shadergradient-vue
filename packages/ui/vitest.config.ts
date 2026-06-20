@@ -6,7 +6,7 @@ export default defineConfig({
     alias: {
       '@shadergradient/vue': resolve(
         __dirname,
-        '../../packages/shadergradient/src/presets.ts'
+        '../shadergradient/src/presets.ts'
       ),
     },
   },

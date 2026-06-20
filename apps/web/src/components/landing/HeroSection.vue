@@ -2,8 +2,7 @@
 import { onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import { ShaderGradientCanvas, ShaderGradient } from '@shadergradient/vue'
-import { useGradientStore } from '../../stores/gradient'
-import PresetCycler from '../../components/PresetCycler.vue'
+import { useGradientStore, PresetCycler } from '@shadergradient/vue-ui'
 
 const g = useGradientStore()
 

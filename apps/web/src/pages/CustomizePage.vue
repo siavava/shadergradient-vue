@@ -2,11 +2,14 @@
 import { ref, watch, onMounted } from 'vue'
 import { ShaderGradientCanvas, ShaderGradient } from '@shadergradient/vue'
 import type { GradientT } from '@shadergradient/vue'
-import { useGradientStore, type GradientState } from '../stores/gradient'
+import {
+  useGradientStore,
+  type GradientState,
+  PresetCycler,
+  ControlBar,
+  ExportModal,
+} from '@shadergradient/vue-ui'
 import SiteLogo from '../components/SiteLogo.vue'
-import PresetCycler from '../components/PresetCycler.vue'
-import ControlBar from '../components/customize/ControlBar.vue'
-import ExportModal from '../components/customize/ExportModal.vue'
 
 const g = useGradientStore()
 const easyView = ref(false)

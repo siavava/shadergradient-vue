@@ -8,13 +8,13 @@
   ],
   "scripts": {
     "dev": "bun run --cwd apps/web dev",
-    "build:lib": "bun run --cwd packages/shadergradient build",
+    "build:lib": "bun run --cwd packages/shadergradient build && bun run --cwd packages/ui build",
     "build": "bun run build:lib && bun run --cwd apps/web build",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "bun run --cwd packages/shadergradient test && bun run --cwd apps/web test",
-    "typecheck": "bun run --cwd packages/shadergradient typecheck && bun run --cwd apps/web typecheck",
+    "test": "bun run --cwd packages/shadergradient test && bun run --cwd packages/ui test",
+    "typecheck": "bun run --cwd packages/shadergradient typecheck && bun run --cwd packages/ui typecheck && bun run --cwd apps/web typecheck",
     "fetch:hdr": "bun run scripts/fetch-hdr.mjs"
   },
   "devDependencies": {

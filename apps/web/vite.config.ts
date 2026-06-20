@@ -10,8 +10,12 @@ export default defineConfig({
         __dirname,
         '../../packages/shadergradient/src/index.ts'
       ),
+      '@shadergradient/vue-ui': resolve(
+        __dirname,
+        '../../packages/ui/src/index.ts'
+      ),
     },
-    dedupe: ['three', 'vue', '@tresjs/core'],
+    dedupe: ['three', 'vue', '@tresjs/core', 'pinia'],
   },
   plugins: [vue(), glsl()],
 })

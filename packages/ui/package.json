@@ -1,0 +1,62 @@
+{
+  "name": "@shadergradient/vue-ui",
+  "version": "0.1.0",
+  "description": "Stateless customizer UI and controls for @shadergradient/vue (web).",
+  "license": "MIT",
+  "author": "siavava",
+  "homepage": "https://github.com/siavava/shadergradient-vue#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/siavava/shadergradient-vue.git",
+    "directory": "packages/ui"
+  },
+  "bugs": {
+    "url": "https://github.com/siavava/shadergradient-vue/issues"
+  },
+  "keywords": [
+    "vue",
+    "shadergradient",
+    "gradient",
+    "ui",
+    "controls",
+    "customizer"
+  ],
+  "type": "module",
+  "main": "./dist/shadergradient-vue-ui.js",
+  "module": "./dist/shadergradient-vue-ui.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/shadergradient-vue-ui.js"
+    }
+  },
+  "scripts": {
+    "build": "vite build && vue-tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "pinia": "^2 || ^3",
+    "vue": "^3.4.0"
+  },
+  "dependencies": {
+    "@shadergradient/vue": "workspace:*",
+    "@vueuse/core": "^14.2.1",
+    "query-string": "^9.1.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "happy-dom": "^15.11.7",
+    "pinia": "^3.0.3",
+    "vite": "^7.2.0",
+    "vitest": "^2",
+    "vue": "^3.5.29",
+    "vue-tsc": "^2.2.10"
+  }
+}
