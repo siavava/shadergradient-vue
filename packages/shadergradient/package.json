@@ -1,6 +1,6 @@
 {
   "name": "@siavava/shadergradient-vue",
-  "version": "0.1.1",
+  "version": "0.1.0",
   "description": "Customizable 3D, moving gradient for Vue — a port of @shadergradient/react.",
   "license": "MIT",
   "author": "siavava",
