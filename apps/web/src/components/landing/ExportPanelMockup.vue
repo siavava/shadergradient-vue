@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { ShaderGradientCanvas, ShaderGradient, presets } from '@shadergradient/vue'
+import {
+  ShaderGradientCanvas,
+  ShaderGradient,
+  presets,
+} from '@shadergradient/vue'
 
 const props = presets.mint!.props
 </script>
@@ -9,10 +13,17 @@ const props = presets.mint!.props
     <header>
       <span class="logo">▦ ShaderGradient</span>
       <h3>Export GIF / Video</h3>
-      <p class="meta">Estimated file size : 17.9MB &nbsp;|&nbsp; Duration : 3s</p>
+      <p class="meta">
+        Estimated file size : 17.9MB &nbsp;|&nbsp; Duration : 3s
+      </p>
     </header>
     <div class="preview">
-      <ShaderGradientCanvas :pixel-density="1" :fov="45" :lazy-load="true">
+      <ShaderGradientCanvas
+        env-base-path="/hdr/"
+        :pixel-density="1"
+        :fov="45"
+        :lazy-load="true"
+      >
         <ShaderGradient v-bind="props" />
       </ShaderGradientCanvas>
     </div>

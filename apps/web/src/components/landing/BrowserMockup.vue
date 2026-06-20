@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { ShaderGradientCanvas, ShaderGradient, presets } from '@shadergradient/vue'
+import {
+  ShaderGradientCanvas,
+  ShaderGradient,
+  presets,
+} from '@shadergradient/vue'
 
 const props = presets.mandarin!.props
 </script>
@@ -12,7 +16,12 @@ const props = presets.mandarin!.props
       <span class="dot" />
     </div>
     <div class="screen">
-      <ShaderGradientCanvas :pixel-density="1" :fov="45" :lazy-load="true">
+      <ShaderGradientCanvas
+        env-base-path="/hdr/"
+        :pixel-density="1"
+        :fov="45"
+        :lazy-load="true"
+      >
         <ShaderGradient v-bind="props" />
       </ShaderGradientCanvas>
       <nav class="nav">
@@ -21,9 +30,7 @@ const props = presets.mandarin!.props
         <span>Work</span>
         <span>Blog</span>
       </nav>
-      <div class="headline">
-        Make<br />your website<br />stand out
-      </div>
+      <div class="headline">Make<br />your website<br />stand out</div>
       <span class="pill">See more →</span>
     </div>
   </div>

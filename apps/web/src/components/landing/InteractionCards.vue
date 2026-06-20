@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
-import { ShaderGradientCanvas, ShaderGradient, presets } from '@shadergradient/vue'
+import {
+  ShaderGradientCanvas,
+  ShaderGradient,
+  presets,
+} from '@shadergradient/vue'
 
 const state = reactive({ ...presets.universe!.props })
 
@@ -25,11 +29,20 @@ function randomize(): void {
 <template>
   <div class="cards">
     <div class="card big">
-      <ShaderGradientCanvas :pixel-density="1" :fov="45" :lazy-load="true">
+      <ShaderGradientCanvas
+        env-base-path="/hdr/"
+        :pixel-density="1"
+        :fov="45"
+        :lazy-load="true"
+      >
         <ShaderGradient v-bind="state" />
       </ShaderGradientCanvas>
-      <span class="hex">{{ state.color1 }} · {{ state.color2 }} · {{ state.color3 }}</span>
-      <button type="button" class="randomize" @click="randomize">Randomize</button>
+      <span class="hex"
+        >{{ state.color1 }} · {{ state.color2 }} · {{ state.color3 }}</span
+      >
+      <button type="button" class="randomize" @click="randomize">
+        Randomize
+      </button>
     </div>
     <div class="card hover">
       <span class="hint">Hover<br />on me!</span>
