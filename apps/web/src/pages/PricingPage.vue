@@ -44,10 +44,19 @@ const plans = [
 
     <div class="head">
       <h1>Simple, fair pricing</h1>
-      <p>Gradients on the web are free forever. Pay only to export from Figma.</p>
+      <p>
+        Gradients on the web are free forever. Pay only to export from Figma.
+      </p>
       <div class="toggle">
-        <button :class="{ on: interval === 'year' }" @click="interval = 'year'">Yearly</button>
-        <button :class="{ on: interval === 'month' }" @click="interval = 'month'">Monthly</button>
+        <button :class="{ on: interval === 'year' }" @click="interval = 'year'">
+          Yearly
+        </button>
+        <button
+          :class="{ on: interval === 'month' }"
+          @click="interval = 'month'"
+        >
+          Monthly
+        </button>
       </div>
     </div>
 

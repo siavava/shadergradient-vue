@@ -30,12 +30,8 @@ export function formatFramerProps({
   const { rotationX, rotationY, rotationZ } = rotation || {}
   const { cAzimuthAngle, cPolarAngle } = cameraAngle || {}
   const { uDensity, uStrength } = noise || {}
-  const {
-    pixelDensity,
-    fov,
-    preserveDrawingBuffer,
-    powerPreference,
-  } = canvas || {}
+  const { pixelDensity, fov, preserveDrawingBuffer, powerPreference } =
+    canvas || {}
 
   const parsedPowerPreference =
     powerPreference && powerPreference !== 'default'

@@ -2,7 +2,10 @@
 import { watch, onUnmounted } from 'vue'
 import { useTresContext, useLoop } from '@tresjs/core'
 import { EffectComposer, RenderPass } from 'three-stdlib'
-import { HalftonePass, type HalftoneParams } from '../postprocessing/HalftonePass'
+import {
+  HalftonePass,
+  type HalftoneParams,
+} from '../postprocessing/HalftonePass'
 
 const props = withDefaults(defineProps<{ disable?: boolean }>(), {
   disable: false,

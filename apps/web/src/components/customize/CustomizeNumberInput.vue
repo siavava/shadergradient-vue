@@ -24,7 +24,10 @@ function commit(raw: string): void {
 }
 
 function bump(direction: 1 | -1): void {
-  emit('update:modelValue', Number((props.modelValue + direction * props.step).toFixed(4)))
+  emit(
+    'update:modelValue',
+    Number((props.modelValue + direction * props.step).toFixed(4))
+  )
 }
 </script>
 

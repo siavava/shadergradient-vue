@@ -24,7 +24,9 @@ function step(direction: 1 | -1): void {
     </h1>
     <div class="arrows">
       <button type="button" aria-label="Next preset" @click="step(1)">↓</button>
-      <button type="button" aria-label="Previous preset" @click="step(-1)">↑</button>
+      <button type="button" aria-label="Previous preset" @click="step(-1)">
+        ↑
+      </button>
     </div>
   </div>
 </template>

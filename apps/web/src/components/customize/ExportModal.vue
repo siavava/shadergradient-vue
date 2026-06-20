@@ -49,9 +49,15 @@ async function copy(): Promise<void> {
           <button type="button" class="x" @click="emit('close')">✕</button>
         </header>
         <nav class="tabs">
-          <button :class="{ on: tab === 'vue' }" @click="tab = 'vue'">Vue</button>
-          <button :class="{ on: tab === 'react' }" @click="tab = 'react'">React</button>
-          <button :class="{ on: tab === 'url' }" @click="tab = 'url'">URL</button>
+          <button :class="{ on: tab === 'vue' }" @click="tab = 'vue'">
+            Vue
+          </button>
+          <button :class="{ on: tab === 'react' }" @click="tab = 'react'">
+            React
+          </button>
+          <button :class="{ on: tab === 'url' }" @click="tab = 'url'">
+            URL
+          </button>
         </nav>
         <pre class="code">{{ snippet }}</pre>
         <button type="button" class="copy" @click="copy">

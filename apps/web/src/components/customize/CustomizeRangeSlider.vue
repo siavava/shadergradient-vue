@@ -22,11 +22,17 @@ const fillStyle = computed(() => ({
 }))
 
 function onStart(e: Event): void {
-  const v = Math.min(Number((e.target as HTMLInputElement).value), props.end - props.step)
+  const v = Math.min(
+    Number((e.target as HTMLInputElement).value),
+    props.end - props.step
+  )
   emit('update:start', v)
 }
 function onEnd(e: Event): void {
-  const v = Math.max(Number((e.target as HTMLInputElement).value), props.start + props.step)
+  const v = Math.max(
+    Number((e.target as HTMLInputElement).value),
+    props.start + props.step
+  )
   emit('update:end', v)
 }
 </script>
