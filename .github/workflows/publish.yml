@@ -1,0 +1,44 @@
+name: Publish
+
+# Runs after the CI workflow succeeds on main. The job targets the
+# `npm-publish` environment, so it waits for manual approval (a "pending"
+# deployment) before anything is published. Each package is skipped if its
+# current version is already on npm, so re-runs on unchanged versions are safe.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Configure npm auth
+        run: echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish @siavava/shadergradient-vue
+        run: bun run scripts/publish-if-new.mjs packages/shadergradient
+
+      - name: Publish @siavava/shadergradient-vue-ui
+        run: bun run scripts/publish-if-new.mjs packages/ui
