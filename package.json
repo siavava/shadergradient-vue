@@ -11,15 +11,22 @@
     "build:lib": "bun run --cwd packages/shadergradient build",
     "build": "bun run build:lib && bun run --cwd apps/web build",
     "lint": "eslint .",
-    "typecheck": "bun run --cwd packages/shadergradient typecheck && bun run --cwd apps/web typecheck"
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "bun run --cwd packages/shadergradient test && bun run --cwd apps/web test",
+    "typecheck": "bun run --cwd packages/shadergradient typecheck && bun run --cwd apps/web typecheck",
+    "fetch:hdr": "bun run scripts/fetch-hdr.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.16.1",
     "@vue/eslint-config-typescript": "^14.6.0",
     "eslint": "^9.39.0",
+    "eslint-config-prettier": "^9",
     "eslint-plugin-vue": "10.8.0",
+    "prettier": "^3",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.46.0",
+    "vitest": "^2",
     "vue-eslint-parser": "^10.2.0"
   },
   "trustedDependencies": [
