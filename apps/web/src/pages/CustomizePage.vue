@@ -35,8 +35,8 @@ function onCameraUpdate(updates: Partial<GradientT>): void {
   <div class="customize">
     <div class="canvas">
       <ShaderGradientCanvas
-        env-base-path="/hdr/"
         :key="`${g.state.pixelDensity}-${g.state.fov}`"
+        env-base-path="/hdr/"
         :pixel-density="g.state.pixelDensity"
         :fov="g.state.fov"
         :lazy-load="false"

@@ -16,8 +16,8 @@ onMounted(() => {
   <section class="hero">
     <div class="bg">
       <ShaderGradientCanvas
-        env-base-path="/hdr/"
         :key="`${g.state.pixelDensity}-${g.state.fov}`"
+        env-base-path="/hdr/"
         :pixel-density="g.state.pixelDensity"
         :fov="g.state.fov"
         :lazy-load="false"
