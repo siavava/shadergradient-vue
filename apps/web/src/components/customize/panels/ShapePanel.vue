@@ -11,6 +11,12 @@ const typeOptions = [
   { value: 'sphere', label: 'Sphere' },
   { value: 'waterPlane', label: 'Water' },
 ]
+
+const shaderOptions = [
+  { value: 'defaults', label: 'Default' },
+  { value: 'glass', label: 'Glass' },
+  { value: 'cosmic', label: 'Cosmic' },
+]
 </script>
 
 <template>
@@ -19,7 +25,16 @@ const typeOptions = [
       <CustomizeRadio
         :model-value="g.state.type"
         :options="typeOptions"
-        @update:model-value="(v) => g.setParam('type', v as typeof g.state.type)"
+        @update:model-value="
+          (v) => g.setParam('type', v as typeof g.state.type)
+        "
+      />
+    </ControlRow>
+    <ControlRow label="Shader">
+      <CustomizeRadio
+        :model-value="g.state.shader"
+        :options="shaderOptions"
+        @update:model-value="(v) => g.setParam('shader', v)"
       />
     </ControlRow>
     <ControlRow label="Noise Strength" info>

@@ -17,6 +17,8 @@ const range = computed(() => (g.state.range === 'enabled' ? 'on' : 'off'))
 function setRange(v: string): void {
   g.setParam('range', v === 'on' ? 'enabled' : 'disabled')
 }
+
+const loop = computed(() => g.state.loop ?? 'off')
 </script>
 
 <template>
@@ -53,6 +55,22 @@ function setRange(v: string): void {
         :step="1"
         @update:start="(v) => g.setParam('rangeStart', v)"
         @update:end="(v) => g.setParam('rangeEnd', v)"
+      />
+    </ControlRow>
+    <ControlRow label="Loop" info>
+      <CustomizeRadio
+        :model-value="loop"
+        :options="onOff"
+        @update:model-value="(v) => g.setParam('loop', v as 'on' | 'off')"
+      />
+    </ControlRow>
+    <ControlRow label="Loop Duration">
+      <CustomizeSlider
+        :model-value="g.state.loopDuration ?? 6"
+        :min="1"
+        :max="20"
+        :step="0.5"
+        @update:model-value="(v) => g.setParam('loopDuration', v)"
       />
     </ControlRow>
   </div>
