@@ -3,7 +3,7 @@ import {
   ShaderGradientCanvas,
   ShaderGradient,
   presets,
-} from '@shadergradient/vue'
+} from '@siavava/shadergradient-vue'
 
 const props = presets.mint!.props
 </script>

@@ -17,7 +17,7 @@ export default defineConfig({
         'pinia',
         'query-string',
         '@vueuse/core',
-        '@shadergradient/vue',
+        '@siavava/shadergradient-vue',
       ],
     },
   },

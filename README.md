@@ -3,7 +3,7 @@
 A Vue 3 port of [ShaderGradient](https://shadergradient.co/) — customizable, animated 3D gradients — built on [TresJS](https://tresjs.org/) (the Vue renderer for Three.js). This workspace contains the library and a demo site that reproduces the shadergradient.co experience.
 
 ```text
-packages/shadergradient   →  @shadergradient/vue   (the renderer library)
+packages/shadergradient   →  @siavava/shadergradient-vue   (the renderer library)
 apps/web                  →  the demo site (landing, customizer, pricing)
 ```
 
@@ -11,7 +11,10 @@ apps/web                  →  the demo site (landing, customizer, pricing)
 
 ```vue
 <script setup lang="ts">
-import { ShaderGradientCanvas, ShaderGradient } from '@shadergradient/vue'
+import {
+  ShaderGradientCanvas,
+  ShaderGradient,
+} from '@siavava/shadergradient-vue'
 </script>
 
 <template>

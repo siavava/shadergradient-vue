@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { presets } from '@shadergradient/vue'
+import { presets } from '@siavava/shadergradient-vue'
 import { useGradientStore } from '../stores/gradient'
 
 const g = useGradientStore()

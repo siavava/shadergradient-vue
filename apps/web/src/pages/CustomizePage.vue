@@ -1,14 +1,17 @@
 <script setup lang="ts">
 import { ref, watch, onMounted } from 'vue'
-import { ShaderGradientCanvas, ShaderGradient } from '@shadergradient/vue'
-import type { GradientT } from '@shadergradient/vue'
+import {
+  ShaderGradientCanvas,
+  ShaderGradient,
+} from '@siavava/shadergradient-vue'
+import type { GradientT } from '@siavava/shadergradient-vue'
 import {
   useGradientStore,
   type GradientState,
   PresetCycler,
   ControlBar,
   ExportModal,
-} from '@shadergradient/vue-ui'
+} from '@siavava/shadergradient-vue-ui'
 import SiteLogo from '../components/SiteLogo.vue'
 
 const g = useGradientStore()

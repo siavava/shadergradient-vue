@@ -1,13 +1,13 @@
 import { defineStore } from 'pinia'
 import { reactive, computed } from 'vue'
 import qs from 'query-string'
-import { presets } from '@shadergradient/vue'
+import { presets } from '@siavava/shadergradient-vue'
 import type {
   typeT,
   animateT,
   LightTypeT,
   EnvironmentPresetT,
-} from '@shadergradient/vue'
+} from '@siavava/shadergradient-vue'
 
 /**
  * ## GradientState

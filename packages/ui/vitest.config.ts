@@ -4,7 +4,7 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   resolve: {
     alias: {
-      '@shadergradient/vue': resolve(
+      '@siavava/shadergradient-vue': resolve(
         __dirname,
         '../shadergradient/src/presets.ts'
       ),

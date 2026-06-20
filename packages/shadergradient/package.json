@@ -1,5 +1,5 @@
 {
-  "name": "@shadergradient/vue",
+  "name": "@siavava/shadergradient-vue",
   "version": "2.4.24",
   "description": "Customizable 3D, moving gradient for Vue — a port of @shadergradient/react.",
   "license": "MIT",
@@ -29,8 +29,12 @@
   "module": "./dist/shadergradient-vue.js",
   "types": "./dist/index.d.ts",
   "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
-    "dist"
+    "dist",
+    "src"
   ],
   "exports": {
     ".": {
@@ -42,7 +46,8 @@
   "scripts": {
     "build": "vite build && vue-tsc -p tsconfig.build.json --emitDeclarationOnly",
     "typecheck": "vue-tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepublishOnly": "bun run build"
   },
   "peerDependencies": {
     "vue": "^3.4.0"

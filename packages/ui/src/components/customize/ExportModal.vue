@@ -22,7 +22,7 @@ const snippet = computed(() => {
 </ShaderGradientCanvas>`
   }
   return `<script setup>
-import { ShaderGradientCanvas, ShaderGradient } from '@shadergradient/vue'
+import { ShaderGradientCanvas, ShaderGradient } from '@siavava/shadergradient-vue'
 <\/script>
 
 <template>

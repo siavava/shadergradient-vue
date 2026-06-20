@@ -6,11 +6,11 @@ import glsl from 'vite-plugin-glsl'
 export default defineConfig({
   resolve: {
     alias: {
-      '@shadergradient/vue': resolve(
+      '@siavava/shadergradient-vue': resolve(
         __dirname,
         '../../packages/shadergradient/src/index.ts'
       ),
-      '@shadergradient/vue-ui': resolve(
+      '@siavava/shadergradient-vue-ui': resolve(
         __dirname,
         '../../packages/ui/src/index.ts'
       ),

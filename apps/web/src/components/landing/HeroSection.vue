@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
-import { ShaderGradientCanvas, ShaderGradient } from '@shadergradient/vue'
-import { useGradientStore, PresetCycler } from '@shadergradient/vue-ui'
+import {
+  ShaderGradientCanvas,
+  ShaderGradient,
+} from '@siavava/shadergradient-vue'
+import { useGradientStore, PresetCycler } from '@siavava/shadergradient-vue-ui'
 
 const g = useGradientStore()
 

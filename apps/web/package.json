@@ -12,8 +12,8 @@
   "dependencies": {
     "@fontsource/inter": "^5",
     "@fontsource/lora": "^5",
-    "@shadergradient/vue": "workspace:*",
-    "@shadergradient/vue-ui": "workspace:*",
+    "@siavava/shadergradient-vue": "workspace:*",
+    "@siavava/shadergradient-vue-ui": "workspace:*",
     "@tresjs/core": "^4.3.6",
     "camera-controls": "^2.10.1",
     "pinia": "^3.0.3",

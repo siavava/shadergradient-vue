@@ -1,7 +1,7 @@
 {
-  "name": "@shadergradient/vue-ui",
+  "name": "@siavava/shadergradient-vue-ui",
   "version": "0.1.0",
-  "description": "Stateless customizer UI and controls for @shadergradient/vue (web).",
+  "description": "Stateless customizer UI and controls for @siavava/shadergradient-vue (web).",
   "license": "MIT",
   "author": "siavava",
   "homepage": "https://github.com/siavava/shadergradient-vue#readme",
@@ -26,8 +26,12 @@
   "module": "./dist/shadergradient-vue-ui.js",
   "types": "./dist/index.d.ts",
   "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
-    "dist"
+    "dist",
+    "src"
   ],
   "exports": {
     ".": {
@@ -39,14 +43,15 @@
   "scripts": {
     "build": "vite build && vue-tsc -p tsconfig.build.json --emitDeclarationOnly",
     "typecheck": "vue-tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepublishOnly": "bun run build"
   },
   "peerDependencies": {
     "pinia": "^2 || ^3",
     "vue": "^3.4.0"
   },
   "dependencies": {
-    "@shadergradient/vue": "workspace:*",
+    "@siavava/shadergradient-vue": "workspace:^",
     "@vueuse/core": "^14.2.1",
     "query-string": "^9.1.1"
   },
